@@ -1,0 +1,712 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chinese Learning: Top 100 Cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one-screen phone app. Kopfzeile mit Fortschritt, Inhalt in der Mitte, feste Tab-Leiste unten. */
+:root {
+  --bg:#eef2f0; --surface:#ffffff; --ink:#14201c; --muted:#5e6b66; --line:#d6dfdb;
+  --jade:#1d7357; --jade-soft:#dcefe6; --amber:#a86b12; --amber-soft:#f6ead3;
+  --seal:#b8322a; --seal-soft:#f8e3e0; --shadow:0 1px 2px rgba(20,32,28,.06),0 8px 24px rgba(20,32,28,.06);
+  --f-ui:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --f-han:"Noto Serif SC","Songti SC","PingFang SC","Microsoft YaHei",serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0f1513; --surface:#18211e; --ink:#e8efeb; --muted:#93a29c; --line:#28342f;
+  --jade:#4fbf93; --jade-soft:#173a2e; --amber:#e0a64a; --amber-soft:#3a2d16;
+  --seal:#ef6a5e; --seal-soft:#3d1d1a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark } }
+:root[data-theme="dark"] {
+  --bg:#0f1513; --surface:#18211e; --ink:#e8efeb; --muted:#93a29c; --line:#28342f;
+  --jade:#4fbf93; --jade-soft:#173a2e; --amber:#e0a64a; --amber-soft:#3a2d16;
+  --seal:#ef6a5e; --seal-soft:#3d1d1a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark }
+
+html { height:100%; box-sizing:border-box; }
+*,*::before,*::after { box-sizing:inherit; }
+body { height:100%; margin:0; overflow:hidden; background:var(--bg); color:var(--ink); font-family:var(--f-ui); font-size:15px;
+  -webkit-tap-highlight-color:transparent; -webkit-font-smoothing:antialiased; }
+button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+button:focus-visible, a:focus-visible { outline:2px solid var(--jade); outline-offset:2px; }
+.han { font-family:var(--f-han); font-weight:500; }
+
+.app { height:100%; max-width:560px; margin:0 auto; display:grid; grid-template-rows:auto 1fr auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Kopf */
+.top { padding-block:12px 10px; display:grid; gap:10px; }
+.top-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.brand { display:flex; align-items:baseline; gap:10px; }
+.brand .han { font-size:26px; font-weight:700; letter-spacing:.02em; }
+.brand small { font-size:13px; color:var(--muted); font-weight:500; }
+.icon-btn { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:var(--muted); }
+.icon-btn:active { background:var(--line); }
+.icon-btn svg { width:22px; height:22px; }
+.meter { display:grid; gap:6px; }
+.meter-bar { display:flex; height:8px; border-radius:99px; overflow:hidden; background:var(--line); }
+.meter-bar span { display:block; height:100%; transition:width .4s ease; }
+.m-known { background:var(--jade); } .m-learn { background:var(--amber); }
+.meter-legend { display:flex; gap:14px; font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.meter-legend b { color:var(--ink); font-weight:600; }
+.lg { display:inline-flex; align-items:center; gap:5px; }
+.lg::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--line); }
+.lg.k::before { background:var(--jade); } .lg.l::before { background:var(--amber); }
+
+/* Inhalt */
+main { min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; padding-bottom:12px; }
+.view { flex:1; display:flex; flex-direction:column; gap:14px; min-height:0; }
+
+.chips { display:flex; gap:8px; align-items:center; overflow-x:auto; scrollbar-width:none; flex-shrink:0; }
+.chips::-webkit-scrollbar { display:none; }
+.chip { flex-shrink:0; height:44px; padding:0 16px; border-radius:99px; border:1px solid var(--line); background:var(--surface); font-size:14px; font-weight:500; color:var(--muted); }
+.chip.on { background:var(--ink); border-color:var(--ink); color:var(--bg); }
+.chip .n { opacity:.6; margin-left:4px; font-variant-numeric:tabular-nums; }
+.chips .icon-btn { margin-left:auto; flex-shrink:0; }
+
+/* Karte */
+.stage { flex:1; min-height:260px; max-height:440px; display:flex; perspective:1200px; }
+.card { flex:1; position:relative; touch-action:pan-y; cursor:pointer; transition:transform .25s ease, opacity .25s ease; }
+.card-inner { position:absolute; inset:0; transition:transform .45s cubic-bezier(.3,.7,.2,1); transform-style:preserve-3d; }
+.card.flipped .card-inner { transform:rotateY(180deg); }
+.face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--surface); border-radius:24px; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:24px; text-align:center; }
+.face.back { transform:rotateY(180deg); }
+.card .hanzi { font-family:var(--f-han); font-weight:500; font-size:clamp(64px, 22vw, 104px); line-height:1.1; }
+.card .hanzi.long { font-size:clamp(40px, 13vw, 64px); }
+.face.back .hanzi { font-size:44px; }
+.card .hanzi.xlong { font-size:clamp(26px, 8vw, 40px); line-height:1.3; }
+.face.back .hanzi.xlong { font-size:26px; }
+.prompt .hanzi.xlong { font-size:clamp(26px, 8vw, 40px); line-height:1.3; }
+.opts.grid2 .opt.xl { font-size:19px; min-height:76px; }
+.tile .han.l4 { font-size:10.5px; line-height:1.25; word-break:break-all; }
+.pinyin { font-size:26px; color:var(--jade); font-weight:600; }
+.mean { font-size:19px; max-width:28ch; }
+.hint { font-size:13px; color:var(--muted); position:absolute; bottom:18px; }
+.pill { position:absolute; top:16px; left:16px; font-size:12px; font-weight:600; padding:4px 10px; border-radius:99px; background:var(--line); color:var(--muted); }
+.pill.known { background:var(--jade-soft); color:var(--jade); } .pill.learning { background:var(--amber-soft); color:var(--amber); }
+.dots { display:inline-flex; gap:5px; }
+.dots i { width:8px; height:8px; border-radius:50%; background:var(--line); }
+.dots i.f { background:var(--jade); }
+.face .dots { position:absolute; top:22px; right:18px; }
+@keyframes inR { from { transform:translateX(40px); opacity:0 } }
+@keyframes inL { from { transform:translateX(-40px); opacity:0 } }
+.card.inR { animation:inR .22s ease; } .card.inL { animation:inL .22s ease; }
+
+.controls { display:grid; grid-template-columns:52px 1fr 52px 52px; gap:10px; flex-shrink:0; }
+.ctl { height:52px; border-radius:16px; background:var(--surface); border:1px solid var(--line); display:grid; place-items:center; font-size:15px; font-weight:600; }
+.ctl:active, .opt:active, .primary:active, .tile:active { transform:scale(.97); }
+.ctl svg { width:22px; height:22px; }
+.ctl.listen { background:var(--jade); border-color:var(--jade); color:#fff; display:flex; gap:8px; justify-content:center; align-items:center; }
+.meta { text-align:center; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+/* Quiz */
+.q-head { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.q-prog { height:4px; background:var(--line); border-radius:99px; overflow:hidden; }
+.q-prog span { display:block; height:100%; background:var(--jade); transition:width .3s; }
+.prompt { background:var(--surface); border-radius:24px; box-shadow:var(--shadow); padding:22px 20px; min-height:190px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; }
+.prompt .hanzi { font-family:var(--f-han); font-size:clamp(56px, 18vw, 88px); line-height:1.1; }
+.prompt .hanzi.long { font-size:clamp(36px, 11vw, 56px); }
+.prompt .ask { font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+.prompt .big-mean { font-size:24px; font-weight:600; max-width:22ch; text-wrap:balance; }
+.play { width:84px; height:84px; border-radius:50%; background:var(--jade); color:#fff; display:grid; place-items:center; }
+.play svg { width:34px; height:34px; }
+.mini { display:flex; gap:8px; }
+.mini button { height:44px; padding:0 12px; border-radius:99px; border:1px solid var(--line); font-size:13px; color:var(--muted); display:inline-flex; align-items:center; gap:6px; }
+.mini svg { width:16px; height:16px; }
+.opts { display:grid; gap:10px; }
+.opts.grid2 { grid-template-columns:1fr 1fr; }
+.opt { min-height:56px; padding:12px 16px; border-radius:16px; background:var(--surface); border:1.5px solid var(--line); text-align:left; font-size:16px; line-height:1.3; transition:transform .1s; }
+.opts.grid2 .opt { text-align:center; font-family:var(--f-han); font-size:30px; min-height:76px; }
+.opt.right { border-color:var(--jade); background:var(--jade-soft); }
+.opt.wrong { border-color:var(--seal); background:var(--seal-soft); }
+.opt.dim { opacity:.45; }
+.fb { border-radius:16px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.fb.ok { background:var(--jade-soft); color:var(--jade); } .fb.no { background:var(--seal-soft); color:var(--seal); }
+.fb .t { font-weight:600; } .fb .s { font-size:13px; color:var(--ink); margin-top:2px; }
+.fb .s .han { font-size:16px; }
+.primary { height:54px; border-radius:16px; background:var(--ink); color:var(--bg); font-weight:600; font-size:16px; width:100%; flex-shrink:0; }
+.secondary { height:50px; border-radius:16px; border:1px solid var(--line); background:var(--surface); font-weight:600; width:100%; }
+
+.panel { background:var(--surface); border-radius:24px; box-shadow:var(--shadow); padding:22px 20px; display:grid; gap:14px; }
+.panel h2 { margin:0; font-size:22px; text-wrap:balance; }
+.panel p { margin:0; color:var(--muted); line-height:1.5; }
+.mix { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.mix div { border-radius:14px; padding:10px 12px; background:var(--bg); }
+.mix b { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
+.mix span { font-size:12px; color:var(--muted); }
+.score { font-size:44px; font-weight:700; font-variant-numeric:tabular-nums; }
+.score small { font-size:18px; color:var(--muted); font-weight:500; }
+.wordrow { display:flex; flex-wrap:wrap; gap:6px; }
+.wchip { padding:6px 10px; border-radius:10px; font-size:14px; display:inline-flex; gap:6px; align-items:baseline; }
+.wchip .han { font-size:18px; }
+.wchip.k { background:var(--jade-soft); color:var(--jade); } .wchip.l { background:var(--amber-soft); color:var(--amber); }
+.label { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+
+/* Wörter */
+.seg { display:grid; grid-template-columns:repeat(4,1fr); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:3px; gap:3px; flex-shrink:0; }
+.seg button { height:44px; border-radius:11px; font-size:13px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; }
+.seg button.on { background:var(--ink); color:var(--bg); }
+.group { display:grid; gap:10px; }
+.group h3 { margin:0; font-size:13px; font-weight:600; color:var(--muted); display:flex; justify-content:space-between; text-transform:uppercase; letter-spacing:.06em; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(70px, 1fr)); gap:8px; }
+.tile { aspect-ratio:1; max-width:100%; border-radius:14px; background:var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px; position:relative; }
+.tile .han { font-size:28px; line-height:1.15; }
+.tile .han.l2 { font-size:22px; } .tile .han.l3 { font-size:15px; }
+.tile .py { font-size:10.5px; color:var(--muted); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tile .dots { position:absolute; bottom:5px; gap:3px; } .tile .dots i { width:4px; height:4px; }
+.tile.known { background:var(--jade-soft); border-color:transparent; color:var(--jade); }
+.tile.known .py { color:var(--jade); opacity:.75; }
+.tile.learning { background:var(--amber-soft); border-color:transparent; }
+.tile.learning .dots i.f { background:var(--amber); }
+.empty { text-align:center; color:var(--muted); padding:40px 12px; }
+
+/* Tabs */
+.tabs { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); padding-block:6px 4px; background:var(--bg); }
+.tab { display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; font-size:11.5px; font-weight:600; color:var(--muted); border-radius:12px; }
+.tab svg { width:24px; height:24px; }
+.tab.on { color:var(--jade); }
+
+/* Sheet */
+.scrim { position:fixed; inset:0; background:rgba(8,14,12,.4); z-index:20; opacity:0; transition:opacity .2s; }
+.scrim.show { opacity:1; }
+.sheet { position:fixed; left:0; right:0; bottom:0; z-index:21; max-width:560px; margin:0 auto; background:var(--surface); border-radius:24px 24px 0 0;
+  padding:10px max(20px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  transform:translateY(100%); transition:transform .28s cubic-bezier(.3,.7,.2,1); display:grid; gap:16px; max-height:85%; overflow-y:auto; }
+.sheet.show { transform:none; }
+.grab { width:40px; height:5px; border-radius:99px; background:var(--line); margin:0 auto 4px; }
+.sheet h2 { margin:0; font-size:20px; }
+.set-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+.set-row:last-child { border-bottom:0; }
+.set-row .d { font-size:13px; color:var(--muted); margin-top:3px; line-height:1.4; }
+.switch { width:50px; height:30px; border-radius:99px; background:var(--line); position:relative; flex-shrink:0; transition:background .2s; }
+.switch::after { content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .2s; }
+.switch::before { content:""; position:absolute; inset:-7px -4px; }
+.card:focus-visible { outline:2px solid var(--jade); outline-offset:4px; border-radius:24px; }
+.switch.on { background:var(--jade); } .switch.on::after { transform:translateX(20px); }
+.small-btn { height:44px; padding:0 14px; border-radius:10px; border:1px solid var(--line); font-size:14px; font-weight:500; flex-shrink:0; }
+.danger { color:var(--seal); border-color:var(--seal); }
+.danger.armed { background:var(--seal); color:#fff; }
+.detail { display:grid; justify-items:center; gap:6px; text-align:center; }
+.detail .han { font-size:72px; line-height:1.1; }
+.detail .pinyin { font-size:24px; }
+.facts { display:flex; gap:16px; justify-content:center; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.btn-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.btn-row .ctl { width:100%; }
+
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; } }
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <div class="brand"><span class="han">汉语</span><small id="subtitle">Wortschatz</small></div>
+      <button class="icon-btn" id="openSettings" aria-label="Einstellungen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+    <div class="meter">
+      <div class="meter-bar"><span class="m-known" id="mK"></span><span class="m-learn" id="mL"></span></div>
+      <div class="meter-legend"><span class="lg k"><b id="nK">0</b>&nbsp;sitzen</span><span class="lg l"><b id="nL">0</b>&nbsp;im Lernen</span><span class="lg"><b id="nN">0</b>&nbsp;neu</span></div>
+    </div>
+  </header>
+
+  <main id="main"></main>
+
+  <nav class="tabs" aria-label="Bereiche">
+    <button class="tab" data-tab="karten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6" y="3" width="13" height="17" rx="2.5"/><path d="M4 6.5v12A2.5 2.5 0 0 0 6.5 21H15"/></svg>Karten</button>
+    <button class="tab" data-tab="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9.5"/></svg>Quiz</button>
+    <button class="tab" data-tab="woerter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Wörter</button>
+  </nav>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
+
+<script src="app.js"></script>
+<script src="ex.js"></script>
+<script src="audio.js"></script>
+<script>
+const DATA = [
+  // Core 100
+  ["我","wǒ","I, me","core"],["你","nǐ","you","core"],["他","tā","he, him","core"],["她","tā","she, her","core"],
+  ["我们","wǒmen","we, us","core"],["你们","nǐmen","you (plural)","core"],["他们","tāmen","they (group)","core"],["好","hǎo","good","core"],
+  ["不","bù","not, no","core"],["是","shì","to be; yes","core"],["的","de","possessive particle ('s)","core"],["了","le","completion particle","core"],
+  ["在","zài","to be at / in / on","core"],["有","yǒu","to have; there is","core"],["这","zhè","this","core"],["那","nà","that","core"],
+  ["也","yě","also, too","core"],["和","hé","and; with","core"],["吗","ma","question particle","core"],["呢","ne","particle (and … ?)","core"],
+  ["都","dōu","all, both","core"],["很","hěn","very","core"],["会","huì","can (learned); will","core"],["能","néng","can (ability, permission)","core"],
+  ["要","yào","to want; to need to","core"],["想","xiǎng","to want to; to think; to miss","core"],["去","qù","to go","core"],["来","lái","to come","core"],
+  ["看","kàn","to look; to read; to watch","core"],["说","shuō","to say; to speak","core"],["吃","chī","to eat","core"],["喝","hē","to drink","core"],
+  ["水","shuǐ","water","core"],["茶","chá","tea","core"],["饭","fàn","meal; cooked rice","core"],["人","rén","person","core"],
+  ["中国","Zhōngguó","China","core"],["北京","Běijīng","Beijing","core"],["朋友","péngyou","friend","core"],["老师","lǎoshī","teacher","core"],
+  ["学生","xuésheng","student","core"],["学习","xuéxí","to study, to learn","core"],["工作","gōngzuò","to work; job","core"],["公司","gōngsī","company","core"],
+  ["钱","qián","money","core"],["多少","duōshao","how many / how much","core"],["多","duō","many, much","core"],["少","shǎo","few, little","core"],
+  ["大","dà","big","core"],["小","xiǎo","small","core"],["新","xīn","new","core"],["老","lǎo","old","core"],
+  ["高兴","gāoxìng","happy, glad","core"],["谢谢","xièxie","thank you","core"],["对不起","duìbuqǐ","sorry","core"],["没关系","méi guānxi","it's okay, no problem","core"],
+  ["再见","zàijiàn","goodbye","core"],["你好","nǐhǎo","hello","core"],["请","qǐng","please","core"],["对","duì","right, correct","core"],
+  ["错","cuò","wrong; mistake","core"],["什么","shénme","what","core"],["谁","shéi","who","core"],["哪","nǎ","which","core"],
+  ["哪儿","nǎr","where","core"],["几","jǐ","how many (small numbers)","core"],["怎么","zěnme","how","core"],["为什么","wèishénme","why","core"],
+  ["今天","jīntiān","today","core"],["明天","míngtiān","tomorrow","core"],["昨天","zuótiān","yesterday","core"],["现在","xiànzài","now","core"],
+  ["年","nián","year","core"],["天","tiān","day; sky","core"],["月","yuè","month; moon","core"],["点","diǎn","o'clock; dot, point","core"],
+  ["分钟","fēnzhōng","minute","core"],["上","shàng","up; on; above","core"],["下","xià","down; under","core"],["里","lǐ","inside, in","core"],
+  ["前","qián","front; before","core"],["后","hòu","back; after; behind","core"],["家","jiā","home; family","core"],["房间","fángjiān","room","core"],
+  ["车","chē","vehicle, car","core"],["地铁","dìtiě","subway","core"],["出租车","chūzūchē","taxi","core"],["飞机","fēijī","airplane","core"],
+  ["火车","huǒchē","train","core"],["厕所","cèsuǒ","toilet","core"],["电话","diànhuà","phone call; telephone","core"],["手机","shǒujī","mobile phone","core"],
+  ["买","mǎi","to buy","core"],["卖","mài","to sell","core"],["贵","guì","expensive","core"],["便宜","piányi","cheap","core"],
+  ["知道","zhīdao","to know","core"],["懂","dǒng","to understand","core"],["喜欢","xǐhuan","to like","core"],["爱","ài","to love","core"],
+  ["漂亮","piàoliang","pretty, beautiful","core"],["没有","méiyǒu","not have; there isn't","core"],["看见","kànjiàn","to see; to catch sight of","core"],
+
+  // Travel set (Chongqing / Yunnan, Nov 2026)
+  ["火锅","huǒguō","hotpot","travel"],["辣","là","spicy","travel"],["不辣","bú là","not spicy","travel"],["菜单","càidān","menu","travel"],
+  ["结账","jiézhàng","to pay the bill","travel"],["多少钱","duōshao qián","How much is it?","travel"],["打车","dǎchē","to take a taxi","travel"],["地址","dìzhǐ","address","travel"],
+  ["我要这个","wǒ yào zhège","I'd like this one","travel"],["好吃","hǎochī","delicious","travel"],["不好意思","bù hǎoyìsi","excuse me; sorry (embarrassed)","travel"],["我不懂","wǒ bù dǒng","I don't understand","travel"],
+  ["请再说一遍","qǐng zài shuō yí biàn","Please say that again","travel"],["洗手间","xǐshǒujiān","restroom (polite)","travel"],["熊猫","xióngmāo","panda","travel"],["长江","Chángjiāng","Yangtze River","travel"],
+  ["山","shān","mountain","travel"],["桥","qiáo","bridge","travel"],["门票","ménpiào","entrance ticket","travel"],["可以","kěyǐ","can; OK","travel"],
+
+  // Gefühle & Ausdrücke (Dez 2026)
+  ["开心","kāixīn","happy, joyful","life"],["感觉","gǎnjué","to feel; feeling","life"],["发疯","fāfēng","to go crazy, go mad","life"],["像","xiàng","to be like, to resemble","life"],
+  ["一样","yíyàng","the same; (just) like","life"],["就","jiù","just; right then (emphasis)","life"],["得","de","particle: links verb/adjective to degree ('so happy that …')","life"],["太开心了","tài kāixīn le","so happy!","life"],
+  ["我感觉我要开心得发疯了","wǒ gǎnjué wǒ yào kāixīn de fāfēng le","I feel like I'm going crazy with happiness","life"],
+  ["开心得像发疯了一样","kāixīn de xiàng fāfēng le yíyàng","so happy it's like going mad","life"],
+  ["我开心得不得了","wǒ kāixīn de bùdéliǎo","I'm incredibly happy","life"],
+  ["我高兴得要疯了","wǒ gāoxìng de yào fēng le","I'm so happy I'm going nuts","life"],
+  ["好呀","hǎo ya","okay! great! (cheerful)","life"],["为什么不吃饭","wèishénme bù chīfàn","why aren't you eating?","life"],["打屁股","dǎ pìgu","to spank","life"],["被","bèi","passive marker (is done to someone)","life"],["哟","yō","playful particle (warning, teasing)","life"],
+  ["不吃饭要被打屁股的哟","bù chīfàn yào bèi dǎ pìgu de yō","if you don't eat, you'll get a spanking!","life"],
+  ["宝贝儿","bǎobèir","baby, darling, sweetheart","life"],["想你","xiǎng nǐ","to miss you","life"],["非常","fēicháng","extremely, very much","life"],["呀","ya","warm, emphatic particle (softens and adds feeling)","life"],["愿意","yuànyì","to be willing","life"],
+  ["我也想你","wǒ yě xiǎng nǐ","I miss you too","life"],
+  ["我很想你的呀","wǒ hěn xiǎng nǐ de ya","I really miss you, you know!","life"],
+  ["我非常想你的呀","wǒ fēicháng xiǎng nǐ de ya","I miss you so, so much!","life"],
+  ["我很开心，我愿意","wǒ hěn kāixīn, wǒ yuànyì","I'm happy, I'm willing","life"]
+];
+const inF = (d, k) => k === "all" || k === d[3] || (k === "open" && state(d[0]) !== "known");
+const lc = h => h.length > 6 ? "xlong" : h.length > 2 ? "long" : "";
+
+const MASTER = 3;      // richtige Quiz-Antworten in Folge, bis ein Wort sitzt
+const ROUND = 10;      // Fragen pro Runde
+const LS_PROG = "cn-vocab-v2", LS_OLD = "cn-top100-progress-v1", LS_SET = "cn-vocab-settings";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const toneless = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s/g, "").toLowerCase();
+
+/* ---------- Speicher ---------- */
+let prog = {}, settings = { auto: true };
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function loadLocal() {
+  const v2 = lsGet(LS_PROG);
+  if (v2) { try { prog = JSON.parse(v2) || {}; } catch (e) { prog = {}; } }
+  else {
+    const v1 = lsGet(LS_OLD);
+    if (v1) { try { const o = JSON.parse(v1), t = Date.now() - 1000;
+      for (const h in o) prog[h] = o[h] === "ok" ? { s: MASTER, c: MASTER, w: 0, t } : { s: 0, c: 0, w: 1, t };
+      lsSet(LS_PROG, JSON.stringify(prog)); } catch (e) {} }
+  }
+  const st = lsGet(LS_SET); if (st) { try { Object.assign(settings, JSON.parse(st)); } catch (e) {} }
+}
+function state(h) { const p = prog[h]; if (!p) return "new"; if (p.s >= MASTER) return "known"; return (p.c + p.w > 0) ? "learning" : "new"; }
+function save() { lsSet(LS_PROG, JSON.stringify(prog)); scheduleSync(); renderMeter(); }
+
+/* ---------- Sync über das Claude-Konto (Handy und Mac) ---------- */
+let syncRef = null, syncBusy = false, syncDirty = false, syncTimer = null, syncState = "local";
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error("timeout")), ms))]);
+function merge(remote) {
+  let local = false, rem = false;
+  for (const k of new Set([...Object.keys(prog), ...Object.keys(remote)])) {
+    const a = prog[k], b = remote[k];
+    if (!b) { rem = true; continue; }
+    if (!a || (b.t || 0) > (a.t || 0)) { prog[k] = b; local = true; continue; }
+    if ((a.t || 0) > (b.t || 0)) rem = true;
+  }
+  return { local, rem };
+}
+async function pull() {
+  if (!syncRef) return;
+  const snap = await withTimeout(syncRef.get(), 10000);
+  let remote = {};
+  if (snap.exists) { try { remote = JSON.parse(snap.data().p || "{}") || {}; } catch (e) { remote = {}; } }
+  const r = merge(remote);
+  syncState = "on";
+  if (r.local) { lsSet(LS_PROG, JSON.stringify(prog)); renderMeter(); if (!qs || qs.done) renderView(); }
+  if (r.rem) pushNow();
+}
+function scheduleSync() { if (!syncRef) return; clearTimeout(syncTimer); syncTimer = setTimeout(pushNow, 1200); }
+async function pushNow() {
+  if (!syncRef) return;
+  if (syncBusy) { syncDirty = true; return; }
+  syncBusy = true;
+  try { await withTimeout(syncRef.set({ p: JSON.stringify(prog), u: Date.now() }), 15000); syncState = "on"; }
+  catch (e) { syncState = "error"; }
+  syncBusy = false;
+  if (syncDirty) { syncDirty = false; pushNow(); }
+}
+async function initSync() {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    syncRef = db.collection("data/users/" + id).doc("cn-progress");
+    await pull();
+  } catch (e) { if (syncRef) syncState = "error"; }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && syncRef) pull().catch(() => { syncState = "error"; }); });
+
+/* ---------- Aussprache ---------- */
+let zhVoice = null;
+function pickVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const vs = speechSynthesis.getVoices();
+  return vs.find(v => /^zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window) { zhVoice = pickVoice(); speechSynthesis.onvoiceschanged = () => { zhVoice = pickVoice(); }; }
+let audBuf=null,audLoad=null,curAudio=null; const blobUrls={};
+function loadAud(){ if(audLoad) return audLoad; audLoad=fetch("audio.mp3").then(r=>r.arrayBuffer()).then(b=>{audBuf=b;}).catch(()=>{audLoad=null;}); return audLoad; }
+function playClip(c,rate){
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(curAudio){ try{curAudio.pause();}catch(e){} curAudio=null; }
+  const key=c[0]+":"+c[1];
+  if(!blobUrls[key]) blobUrls[key]=URL.createObjectURL(new Blob([audBuf.slice(c[0],c[0]+c[1])],{type:"audio/mpeg"}));
+  const a=new Audio(blobUrls[key]); if(rate&&rate!==1){a.playbackRate=rate;a.preservesPitch=true;}
+  curAudio=a; a.play().catch(()=>{});
+}
+function speak(text, slow){
+  const c=slow&&window.AUDSLOW&&window.AUDSLOW[text]?window.AUDSLOW[text]:(window.AUD&&window.AUD[text]);
+  const rate=slow&&!(window.AUDSLOW&&window.AUDSLOW[text])?0.75:1;
+  if(c){ if(audBuf){playClip(c,rate);return;} loadAud().then(()=>{ if(audBuf) playClip(c,rate); else speakTTS(text,slow); }); return; }
+  speakTTS(text,slow);
+}
+function speakTTS(text, slow) {
+  if (!("speechSynthesis" in window)) return;
+  if (!zhVoice) zhVoice = pickVoice();
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN"; u.rate = slow ? 0.55 : 0.9;
+    if (zhVoice) u.voice = zhVoice;
+    speechSynthesis.speak(u); speechSynthesis.resume();
+  } catch (e) {}
+}
+const canAudio = () => !!window.AUD || ("speechSynthesis" in window) && !!(zhVoice || pickVoice());
+
+/* ---------- Icons ---------- */
+const IC = {
+  sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  slow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2.5h4"/></svg>',
+  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg>',
+  shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h4v4M4 20 20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>'
+};
+const dots = s => '<span class="dots">' + [0,1,2].map(i => `<i class="${i < Math.min(s || 0, MASTER) ? "f" : ""}"></i>`).join("") + "</span>";
+const STATE_LABEL = { known: "Sitzt", learning: "Im Lernen", new: "Neu" };
+
+/* ---------- Kopf ---------- */
+function counts(list) { const c = { known: 0, learning: 0, new: 0 }; list.forEach(d => c[state(d[0])]++); return c; }
+function renderMeter() {
+  const c = counts(DATA), n = DATA.length;
+  $("#mK").style.width = (c.known / n * 100) + "%"; $("#mL").style.width = (c.learning / n * 100) + "%";
+  $("#nK").textContent = c.known; $("#nL").textContent = c.learning; $("#nN").textContent = c.new;
+}
+
+/* ---------- Navigation ---------- */
+const TABS = ["karten", "quiz", "woerter"];
+let tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "karten";
+let filter = "all", deck = [], idx = 0, flipped = false, qs = null, wFilter = "all";
+const FILTERS = [["all","Alle"],["core","Basis 100"],["travel","Reise"],["life","Gefühle"],["open","Offen"]];
+function filtered() { return DATA.filter(d => inF(d, filter)); }
+function buildDeck() { deck = shuffle(filtered()); idx = Math.min(idx, Math.max(0, deck.length - 1)); flipped = false; }
+function setTab(t) {
+  tab = t;
+  if (location.hash.slice(1) !== t) { try { history.replaceState(null, "", "#" + t); } catch (e) { location.hash = t; } }
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  renderView();
+}
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => { if (b.dataset.tab === "karten" && tab !== "karten") { idx = 0; buildDeck(); } setTab(b.dataset.tab); });
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t) && t !== tab) setTab(t); });
+
+function chipsHTML(withShuffle) {
+  return '<div class="chips">' + FILTERS.map(([k, l]) => {
+    const n = DATA.filter(d => inF(d, k)).length;
+    return `<button class="chip ${filter === k ? "on" : ""}" data-f="${k}">${l}<span class="n">${n}</span></button>`;
+  }).join("") + (withShuffle ? `<button class="icon-btn" id="shuffle" aria-label="Mischen">${IC.shuffle}</button>` : "") + "</div>";
+}
+function bindChips(after) {
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = b.dataset.f; idx = 0; buildDeck(); after(); });
+}
+function renderView() {
+  if (tab === "karten") renderCards(); else if (tab === "quiz") renderQuiz(); else renderWords();
+  $("#main").scrollTop = 0;
+}
+
+/* ---------- Karten ---------- */
+function renderCards(dir) {
+  const m = $("#main");
+  if (!deck.length) {
+    m.innerHTML = `<div class="view">${chipsHTML(true)}<div class="empty">Keine Wörter in diesem Filter.${filter === "open" ? "<br>Alles sitzt. Stark!" : ""}</div></div>`;
+    bindChips(renderCards); return;
+  }
+  const [h, p, en] = deck[idx], s = state(h), ps = prog[h] ? prog[h].s : 0, long = lc(h);
+  m.innerHTML = `<div class="view">
+    ${chipsHTML(true)}
+    <div class="stage"><div class="card ${flipped ? "flipped" : ""} ${dir ? (dir > 0 ? "inR" : "inL") : ""}" id="card" role="button" tabindex="0" aria-label="Karte umdrehen">
+      <div class="card-inner">
+        <div class="face front"><span class="pill ${s}">${STATE_LABEL[s]}</span>${dots(ps)}<div class="hanzi ${long}">${esc(h)}</div><div class="hint">Tippen zum Umdrehen · wischen zum Blättern</div></div>
+        <div class="face back"><span class="pill ${s}">${STATE_LABEL[s]}</span>${dots(ps)}${window.exCard ? exCard(h, p, en, "hanzi " + long) : `<div class="hanzi">${esc(h)}</div><div class="pinyin">${esc(p)}</div><div class="mean">${esc(en)}</div>`}</div>
+      </div></div></div>
+    <div class="controls">
+      <button class="ctl" id="prev" aria-label="Vorherige Karte">${IC.prev}</button>
+      <button class="ctl listen" id="spk">${IC.sound}Anhören</button>
+      <button class="ctl" id="slow" aria-label="Langsam anhören">${IC.slow}</button>
+      <button class="ctl" id="next" aria-label="Nächste Karte">${IC.next}</button>
+    </div>
+    <div class="meta">${idx + 1} / ${deck.length} · ob ein Wort sitzt, entscheidet das Quiz</div>
+    <div id="exBox" ${flipped ? "" : "hidden"}>${window.exHTML ? exHTML(h) : ""}</div>
+  </div>`;
+  bindChips(renderCards);
+  $("#shuffle").onclick = () => { deck = shuffle(deck); idx = 0; flipped = false; renderCards(1); };
+  $("#prev").onclick = () => go(-1);
+  $("#next").onclick = () => go(1);
+  $("#spk").onclick = () => speak(h, false);
+  $("#slow").onclick = () => speak(h, true);
+  bindSwipe($("#card"));
+  bindEx($("#exBox"));
+  if (settings.auto && !flipped && dir !== undefined) speak(h, false);
+}
+function bindEx(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say, false)); }
+function flip() { flipped = !flipped; const c = $("#card"); if (c) c.classList.toggle("flipped", flipped); const x = $("#exBox"); if (x) { x.hidden = !flipped; if (flipped) x.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
+function go(d) { if (!deck.length) return; if (d > 0 && idx === deck.length - 1) { const last = deck[idx]; deck = shuffle(deck); if (deck.length > 1 && deck[0] === last) deck.push(deck.shift()); idx = 0; } else idx = (idx + d + deck.length) % deck.length; flipped = false; renderCards(d); }
+function bindSwipe(card) {
+  let sx = null, sy = 0, dx = 0, moved = false;
+  card.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; dx = 0; moved = false; card.style.transition = "none"; try { card.setPointerCapture(e.pointerId); } catch (_) {} });
+  card.addEventListener("pointermove", e => {
+    if (sx === null) return;
+    dx = e.clientX - sx;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - sy)) moved = true;
+    if (moved) card.style.transform = `translateX(${dx}px) rotate(${dx / 28}deg)`;
+  });
+  const end = () => {
+    if (sx === null) return; sx = null;
+    card.style.transition = "";
+    if (moved && Math.abs(dx) > 70) { card.style.transform = `translateX(${dx > 0 ? 120 : -120}%)`; card.style.opacity = "0"; setTimeout(() => go(dx < 0 ? 1 : -1), 160); }
+    else { card.style.transform = ""; if (!moved) flip(); }
+  };
+  card.addEventListener("pointerup", end);
+  card.addEventListener("pointercancel", () => { sx = null; card.style.transition = ""; card.style.transform = ""; });
+}
+
+/* ---------- Quiz ---------- */
+function buildRound() {
+  const ws = filtered().length ? filtered() : DATA;
+  const L = shuffle(ws.filter(d => state(d[0]) === "learning"));
+  const N = shuffle(ws.filter(d => state(d[0]) === "new"));
+  const K = shuffle(ws.filter(d => state(d[0]) === "known"));
+  let r = L.slice(0, 5);
+  r = r.concat(N.slice(0, Math.max(0, 8 - r.length)));
+  r = r.concat(K.slice(0, 2));
+  const rest = [...L, ...N, ...K].filter(d => !r.includes(d));
+  while (r.length < ROUND && rest.length) r.push(rest.shift());
+  return shuffle(r);
+}
+function makeQ(word) {
+  const types = ["h2m", "m2h"]; if (canAudio()) types.push("a2h");
+  const type = state(word[0]) === "new" && !prog[word[0]] ? "h2m" : types[Math.floor(Math.random() * types.length)];
+  const key = type === "h2m" ? (d => d[2]) : (d => d[0]);
+  let cand = shuffle(DATA.filter(d => d !== word && d[2] !== word[2] && (type !== "a2h" || toneless(d[1]) !== toneless(word[1]))));
+  if (type !== "h2m") { const lg = word[0].length > 6; cand = cand.filter(d => (d[0].length > 6) === lg); }
+  cand.sort((a, b) => (b[3] === word[3]) - (a[3] === word[3]));
+  const seen = new Set([key(word)]), opts = [word];
+  for (const d of cand) { if (opts.length >= 4) break; if (!seen.has(key(d))) { seen.add(key(d)); opts.push(d); } }
+  return { word, type, opts: shuffle(opts), answered: false, pick: -1 };
+}
+function startRound() {
+  const queue = buildRound();
+  qs = { queue, i: 0, requeued: new Set(), right: 0, total: 0, mastered: [], missed: [], done: false, q: queue.length ? makeQ(queue[0]) : null };
+  renderQuiz();
+  if (qs.q && qs.q.type === "a2h") speak(qs.q.word[0], false);
+}
+function renderQuiz() {
+  const m = $("#main");
+  if (!qs || qs.done) return renderQuizStart();
+  const q = qs.q, [h, p, en] = q.word, total = qs.queue.length;
+  const long = lc(h);
+  let prompt = "";
+  if (q.type === "h2m") prompt = `<div class="ask">Was bedeutet das?</div><div class="hanzi ${long}">${esc(h)}</div>
+      <div class="mini"><button id="qSpk">${IC.sound}Anhören</button>${q.answered ? `<span class="pinyin" style="font-size:18px">${esc(p)}</span>` : ""}</div>`;
+  else if (q.type === "m2h") prompt = `<div class="ask">Welches Wort ist das?</div><div class="big-mean">${esc(en)}</div>`;
+  else prompt = `<div class="ask">Welches Wort hörst du?</div><button class="play" id="qPlay" aria-label="Abspielen">${IC.play}</button>
+      <div class="mini"><button id="qSlow">${IC.slow}Langsam</button></div>`;
+  const grid = q.type !== "h2m";
+  const opts = q.opts.map((d, i) => {
+    let cls = "";
+    if (q.answered) { if (d === q.word) cls = "right"; else if (i === q.pick) cls = "wrong"; else cls = "dim"; }
+    return `<button class="opt ${cls} ${grid && d[0].length > 6 ? "xl" : ""}" data-i="${i}">${esc(grid ? d[0] : d[2])}</button>`;
+  }).join("");
+  let fb = "";
+  if (q.answered) {
+    const ok = q.opts[q.pick] === q.word, s = prog[h].s;
+    fb = ok
+      ? `<div class="fb ok"><div><div class="t">${s >= MASTER && q.newly ? "Sitzt jetzt. Neu im Wortschatz!" : "Richtig"}</div><div class="s"><span class="han">${esc(h)}</span> ${esc(p)} · ${esc(en)}</div></div>${dots(s)}</div>`
+      : `<div class="fb no"><div><div class="t">Leider falsch</div><div class="s"><span class="han">${esc(h)}</span> ${esc(p)} · ${esc(en)}</div></div>${dots(0)}</div>`;
+  }
+  m.innerHTML = `<div class="view">
+    <div class="q-head"><span>Frage ${qs.i + 1} von ${total}</span><span>${qs.right} richtig</span></div>
+    <div class="q-prog"><span style="width:${(qs.i / total) * 100}%"></span></div>
+    <div class="prompt">${prompt}</div>
+    <div class="opts ${grid ? "grid2" : ""}">${opts}</div>
+    ${fb}
+    ${q.answered ? `<button class="primary" id="qNext">${qs.i + 1 >= total ? "Runde auswerten" : "Weiter"}</button>` : ""}
+  </div>`;
+  const sp = $("#qSpk"); if (sp) sp.onclick = () => speak(h, false);
+  const pl = $("#qPlay"); if (pl) pl.onclick = () => speak(h, false);
+  const sl = $("#qSlow"); if (sl) sl.onclick = () => speak(h, true);
+  m.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.i));
+  const nx = $("#qNext"); if (nx) nx.onclick = nextQ;
+}
+function answer(i) {
+  const q = qs.q; if (q.answered) return;
+  q.answered = true; q.pick = i;
+  const h = q.word[0], ok = q.opts[i] === q.word;
+  const p = prog[h] || { s: 0, c: 0, w: 0 };
+  const before = p.s >= MASTER;
+  if (ok) { p.s += 1; p.c += 1; qs.right++; } else { p.s = 0; p.w += 1; }
+  p.t = Date.now(); prog[h] = p; qs.total++;
+  q.newly = ok && !before && p.s >= MASTER;
+  if (q.newly) qs.mastered.push(q.word);
+  if (!ok) {
+    if (!qs.missed.includes(q.word)) qs.missed.push(q.word);
+    if (!qs.requeued.has(h)) { qs.requeued.add(h); const pos = Math.min(qs.queue.length, qs.i + 3); qs.queue.splice(pos, 0, q.word); }
+  }
+  save();
+  if (navigator.vibrate) { try { navigator.vibrate(ok ? 12 : [20, 40, 20]); } catch (e) {} }
+  renderQuiz();
+  speak(h, false);
+}
+function nextQ() {
+  qs.i++;
+  if (qs.i >= qs.queue.length) { qs.done = true; renderQuizEnd(); return; }
+  qs.q = makeQ(qs.queue[qs.i]);
+  renderQuiz();
+  if (qs.q.type === "a2h") speak(qs.q.word[0], false);
+}
+function renderQuizStart() {
+  const m = $("#main"), ws = filtered(), c = counts(ws);
+  m.innerHTML = `<div class="view">
+    ${chipsHTML(false)}
+    <div class="panel">
+      <h2>Quiz-Runde</h2>
+      <p>${ROUND} Fragen, zuerst Wörter im Lernen und neue Wörter, dazu ab und zu eine Wiederholung. Ein Wort sitzt nach <b>${MASTER} richtigen Antworten in Folge</b>. Ein Fehler setzt es zurück, und du bekommst es in der Runde gleich noch einmal.</p>
+      <div class="mix"><div><b>${c.learning}</b><span>im Lernen</span></div><div><b>${c.new}</b><span>neu</span></div><div><b>${c.known}</b><span>sitzen</span></div></div>
+    </div>
+    <button class="primary" id="qStart">Runde starten</button>
+  </div>`;
+  bindChips(renderQuizStart);
+  $("#qStart").onclick = startRound;
+}
+function renderQuizEnd() {
+  const m = $("#main");
+  const chips = (arr, cls) => arr.map(d => `<span class="wchip ${cls}"><span class="han">${esc(d[0])}</span>${esc(d[1])}</span>`).join("");
+  m.innerHTML = `<div class="view">
+    <div class="panel">
+      <div class="label">Runde fertig</div>
+      <div class="score">${qs.right}<small> von ${qs.total} richtig</small></div>
+      ${qs.mastered.length ? `<div class="label">Neu im Wortschatz</div><div class="wordrow">${chips(qs.mastered, "k")}</div>` : `<p>Diese Runde ist noch kein Wort fest geworden. Dranbleiben, nach ${MASTER} Treffern in Folge sitzt es.</p>`}
+      ${qs.missed.length ? `<div class="label">Noch üben</div><div class="wordrow">${chips(qs.missed, "l")}</div>` : ""}
+    </div>
+    <button class="primary" id="qAgain">Nächste Runde</button>
+    <button class="secondary" id="qWords">Zum Wortschatz</button>
+  </div>`;
+  $("#qAgain").onclick = startRound;
+  $("#qWords").onclick = () => setTab("woerter");
+}
+
+/* ---------- Wörter ---------- */
+function renderWords() {
+  const m = $("#main"), c = counts(DATA);
+  const segs = [["all", "Alle", DATA.length], ["known", "Sitzt", c.known], ["learning", "Lernen", c.learning], ["new", "Neu", c.new]];
+  const tile = d => { const s = state(d[0]), l = d[0].length; return `<button class="tile ${s}" data-h="${esc(d[0])}"><span class="han ${l > 6 ? "l4" : l === 2 ? "l2" : l > 2 ? "l3" : ""}">${esc(d[0])}</span><span class="py">${esc(d[1])}</span>${s !== "new" ? dots(prog[d[0]].s) : ""}</button>`; };
+  const group = (cat, title) => {
+    const ws = DATA.filter(d => d[3] === cat && (wFilter === "all" || state(d[0]) === wFilter));
+    const all = DATA.filter(d => d[3] === cat), k = all.filter(d => state(d[0]) === "known").length;
+    if (!ws.length) return "";
+    return `<section class="group"><h3><span>${title}</span><span>${k} / ${all.length} sitzen</span></h3><div class="tiles">${ws.map(tile).join("")}</div></section>`;
+  };
+  const body = group("core", "Basis 100") + group("travel", "Reise · Chongqing & Yunnan") + group("life", "Gefühle & Ausdrücke");
+  m.innerHTML = `<div class="view">
+    <div class="seg">${segs.map(([k, l, n]) => `<button class="${wFilter === k ? "on" : ""}" data-w="${k}">${l} ${n}</button>`).join("")}</div>
+    ${body || `<div class="empty">${wFilter === "known" ? "Noch kein Wort sitzt. Im Quiz wandern Wörter nach " + MASTER + " Treffern in Folge hierher." : "Hier ist gerade nichts."}</div>`}
+  </div>`;
+  m.querySelectorAll(".seg button").forEach(b => b.onclick = () => { wFilter = b.dataset.w; renderWords(); });
+  m.querySelectorAll(".tile").forEach(b => b.onclick = () => openWord(b.dataset.h));
+}
+function openWord(h) {
+  const d = DATA.find(x => x[0] === h); if (!d) return;
+  const s = state(h), p = prog[h] || { s: 0, c: 0, w: 0 };
+  openSheet(`<div class="grab"></div>
+    <div class="detail"><span class="pill ${s}" style="position:static">${STATE_LABEL[s]}</span>${window.exCard ? exCard(d[0], d[1], d[2], "han") : `<div class="han">${esc(d[0])}</div><div class="pinyin">${esc(d[1])}</div><div class="mean">${esc(d[2])}</div>`}${dots(p.s)}</div>
+    ${window.exHTML ? exHTML(h) : ""}
+    <div class="facts"><span>${p.c} richtig</span><span>${p.w} falsch</span><span>${s === "known" ? "im Wortschatz" : Math.max(0, MASTER - p.s) + " Treffer bis es sitzt"}</span></div>
+    <div class="btn-row"><button class="ctl listen" id="wSpk">${IC.sound}Anhören</button><button class="ctl" id="wCard">Als Karte öffnen</button></div>`);
+  speak(h, false);
+  $("#wSpk").onclick = () => speak(h, false);
+  bindEx($("#sheet"));
+  $("#wCard").onclick = () => { filter = "all"; buildDeck(); idx = deck.findIndex(x => x[0] === h); flipped = false; closeSheet(); setTab("karten"); };
+}
+
+/* ---------- Sheet ---------- */
+function openSheet(html) {
+  const sh = $("#sheet"), sc = $("#scrim");
+  sh.innerHTML = html; sh.hidden = false; sc.hidden = false;
+  requestAnimationFrame(() => { sh.classList.add("show"); sc.classList.add("show"); });
+}
+function closeSheet() {
+  const sh = $("#sheet"), sc = $("#scrim");
+  sh.classList.remove("show"); sc.classList.remove("show");
+  setTimeout(() => { sh.hidden = true; sc.hidden = true; }, 260);
+}
+$("#scrim").onclick = closeSheet;
+let armTimer = null;
+function openSettings() {
+  const voice = window.AUD ? "Stimme: ElevenLabs (Ladaisy). Wörter und Beispielsätze sind vorab aufgenommen, alles andere spricht die Gerätestimme."
+    : !("speechSynthesis" in window) ? "Dieses Gerät unterstützt keine Sprachausgabe."
+    : (zhVoice || pickVoice()) ? "Stimme: " + (zhVoice || pickVoice()).name
+    : "Keine chinesische Stimme gefunden. In den Systemeinstellungen unter Sprachausgabe „Chinesisch (Festland)“ laden.";
+  const sync = syncState === "on" ? "Fortschritt wird über dein Claude-Konto zwischen Handy und Mac synchronisiert."
+    : syncState === "error" ? "Sync gerade nicht erreichbar. Der Fortschritt ist auf diesem Gerät gespeichert und wird nachgezogen."
+    : "Fortschritt liegt nur auf diesem Gerät.";
+  openSheet(`<div class="grab"></div><h2>Einstellungen</h2>
+    <div>
+      <div class="set-row"><div><div>Automatisch vorlesen</div><div class="d">Spricht jedes Wort beim Blättern der Karten.</div></div><button class="switch ${settings.auto ? "on" : ""}" id="sAuto" role="switch" aria-checked="${settings.auto}" aria-label="Automatisch vorlesen"></button></div>
+      <div class="set-row"><div><div>Ton testen</div><div class="d">${esc(voice)}</div></div><button class="small-btn" id="sTest">你好</button></div>
+      <div class="set-row"><div><div>Wann sitzt ein Wort?</div><div class="d">Nach ${MASTER} richtigen Quiz-Antworten in Folge. Ein Fehler setzt den Zähler auf null.</div></div></div>
+      <div class="set-row"><div><div>Speicher</div><div class="d">${sync}</div></div></div>
+      <div class="set-row"><div><div>Fortschritt zurücksetzen</div><div class="d">Alle Wörter wieder auf „Neu“.</div></div><button class="small-btn danger" id="sReset">Zurücksetzen</button></div>
+    </div>`);
+  $("#sAuto").onclick = e => { settings.auto = !settings.auto; lsSet(LS_SET, JSON.stringify(settings)); e.currentTarget.classList.toggle("on", settings.auto); e.currentTarget.setAttribute("aria-checked", settings.auto); };
+  $("#sTest").onclick = () => { zhVoice = pickVoice(); speak("你好", false); };
+  $("#sReset").onclick = e => {
+    const b = e.currentTarget;
+    if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Wirklich?"; clearTimeout(armTimer); armTimer = setTimeout(() => { b.classList.remove("armed"); b.textContent = "Zurücksetzen"; }, 4000); return; }
+    const t = Date.now(); for (const d of DATA) prog[d[0]] = { s: 0, c: 0, w: 0, t };
+    qs = null; save(); buildDeck(); closeSheet(); renderView();
+  };
+}
+$("#openSettings").onclick = openSettings;
+
+/* ---------- Tastatur (Mac) ---------- */
+document.addEventListener("keydown", e => {
+  if (!$("#sheet").hidden) { if (e.key === "Escape") closeSheet(); return; }
+  if (tab === "karten") {
+    if (e.code === "Space") { e.preventDefault(); flip(); }
+    if (e.key === "ArrowRight") go(1);
+    if (e.key === "ArrowLeft") go(-1);
+  } else if (tab === "quiz" && qs && !qs.done) {
+    if (!qs.q.answered && /^[1-4]$/.test(e.key)) answer(+e.key - 1);
+    else if (qs.q.answered && (e.key === "Enter" || e.code === "Space")) { e.preventDefault(); nextQ(); }
+  }
+});
+
+/* ---------- Start ---------- */
+loadLocal(); loadAud();
+buildDeck();
+renderMeter();
+setTab(tab);
+initSync();
+</script>
+
+</body></html>
