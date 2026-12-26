@@ -49,8 +49,38 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--jade); outline-o
 .lg::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--line); }
 .lg.k::before { background:var(--jade); } .lg.l::before { background:var(--amber); }
 
+.head-r { display:flex; align-items:center; gap:4px; }
+.flame { height:44px; padding:0 12px; border-radius:12px; display:inline-flex; align-items:center; gap:6px; font-size:15px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; }
+.flame:active { background:var(--line); } .flame svg { width:20px; height:20px; } .flame.on { color:var(--amber); }
+.goal { display:grid; gap:6px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.goal-bar { height:8px; border-radius:99px; overflow:hidden; background:var(--line); }
+.goal-bar span { display:block; height:100%; width:0; background:var(--jade); border-radius:99px; transition:width .4s ease; }
+.goal.done #goalTxt { color:var(--jade); font-weight:600; }
+.pick { align-self:flex-start; min-height:44px; padding:0 4px; display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:600; flex-shrink:0; }
+.pick svg { width:18px; height:18px; color:var(--muted); }
+.menu { display:grid; }
+.menu button { min-height:52px; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; font-size:16px; border-bottom:1px solid var(--line); }
+.menu button:last-child { border-bottom:0; } .menu .n { color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
+.menu .on { color:var(--jade); font-weight:600; } .menu .shuf { justify-content:flex-start; color:var(--muted); } .menu .shuf svg { width:20px; height:20px; }
+.mini-seg { display:flex; gap:4px; flex-shrink:0; }
+.mini-seg button { height:44px; padding:0 12px; border-radius:10px; border:1px solid var(--line); font-size:14px; font-weight:500; }
+.mini-seg button.on { background:var(--jade-soft); border-color:var(--jade); color:var(--jade); }
+.week { display:flex; justify-content:center; gap:8px; }
+.week span { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:600; background:var(--bg); color:var(--muted); }
+.week .d { background:var(--jade); color:var(--surface); } .week .f { background:none; border:1.5px dashed var(--muted); } .week .t:not(.d) { border:2px solid var(--jade); }
+.stamp { width:112px; height:112px; border:4px solid var(--seal); border-radius:18px; color:var(--seal); display:grid; place-items:center; font-family:var(--f-han); font-weight:700; font-size:68px; line-height:1; transform:rotate(-5deg); }
+.stamps { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; font-size:13px; color:var(--muted); }
+.stamps .stamp { width:60px; height:60px; font-size:34px; border-width:3px; border-radius:12px; margin:0 auto 8px; }
+.stamps .off .stamp { color:var(--muted); border-color:var(--line); border-style:dashed; transform:none; }
+.cele { position:fixed; inset:0; z-index:30; background:var(--bg); display:flex; flex-direction:column; padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px)); overflow-y:auto; }
+.cele-in { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; }
+.cele h2 { margin:8px 0 0; font-size:28px; } .cele p { margin:0; color:var(--muted); line-height:1.5; }
+.cele-btn { display:grid; gap:10px; width:100%; max-width:520px; margin:0 auto; }
+@keyframes stampIn { from { transform:rotate(-14deg) scale(1.7); opacity:0 } }
+.cele .stamp { animation:stampIn .32s cubic-bezier(.2,.8,.3,1); }
+
 /* Inhalt */
-main { min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; padding-bottom:12px; }
+main { padding-top:8px; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; padding-bottom:12px; }
 .view { flex:1; display:flex; flex-direction:column; gap:14px; min-height:0; }
 
 .chips { display:flex; gap:8px; align-items:center; overflow-x:auto; scrollbar-width:none; flex-shrink:0; }
@@ -89,10 +119,11 @@ main { min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex;
 @keyframes inL { from { transform:translateX(-40px); opacity:0 } }
 .card.inR { animation:inR .22s ease; } .card.inL { animation:inL .22s ease; }
 
-.controls { display:grid; grid-template-columns:52px 1fr 52px 52px; gap:10px; flex-shrink:0; }
+.controls { display:grid; grid-template-columns:1fr auto; gap:10px; flex-shrink:0; }
 .ctl { height:52px; border-radius:16px; background:var(--surface); border:1px solid var(--line); display:grid; place-items:center; font-size:15px; font-weight:600; }
 .ctl:active, .opt:active, .primary:active, .tile:active { transform:scale(.97); }
 .ctl svg { width:22px; height:22px; }
+#slow { padding:0 18px; }
 .ctl.listen { background:var(--jade); border-color:var(--jade); color:#fff; display:flex; gap:8px; justify-content:center; align-items:center; }
 .meta { text-align:center; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
 
@@ -196,14 +227,15 @@ main { min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex;
 <div class="app">
   <header class="top">
     <div class="top-row">
-      <div class="brand"><span class="han">汉语</span><small id="subtitle">Wortschatz</small></div>
+      <div class="brand"><span class="han">汉语</span></div>
+      <div class="head-r"><button class="flame" id="flame"></button>
       <button class="icon-btn" id="openSettings" aria-label="Einstellungen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-      </button>
+      </button></div>
     </div>
-    <div class="meter">
-      <div class="meter-bar"><span class="m-known" id="mK"></span><span class="m-learn" id="mL"></span></div>
-      <div class="meter-legend"><span class="lg k"><b id="nK">0</b>&nbsp;sitzen</span><span class="lg l"><b id="nL">0</b>&nbsp;im Lernen</span><span class="lg"><b id="nN">0</b>&nbsp;neu</span></div>
+    <div class="goal" id="goal">
+      <div class="goal-bar" role="progressbar" aria-label="Tagesziel" aria-valuemin="0" aria-valuemax="100" id="goalBar"><span id="goalFill"></span></div>
+      <div id="goalTxt"></div>
     </div>
   </header>
 
@@ -215,6 +247,7 @@ main { min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex;
     <button class="tab" data-tab="woerter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Wörter</button>
   </nav>
 </div>
+<div class="cele" id="cele" hidden role="dialog" aria-modal="true" aria-label="Tagesziel geschafft"></div>
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
 
@@ -285,7 +318,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const toneless = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s/g, "").toLowerCase();
 
 /* ---------- Speicher ---------- */
-let prog = {}, settings = { auto: true };
+let prog = {}, settings = { auto: true, goal: 5 };
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function loadLocal() {
@@ -301,6 +334,89 @@ function loadLocal() {
 }
 function state(h) { const p = prog[h]; if (!p) return "new"; if (p.s >= MASTER) return "known"; return (p.c + p.w > 0) ? "learning" : "new"; }
 function save() { lsSet(LS_PROG, JSON.stringify(prog)); scheduleSync(); renderMeter(); }
+
+/* ---------- Tagesziel und Serie ----------
+   days["2026-12-26"] = { s: aktive Sekunden, k: neu sitzende Wörter, ok: Ziel geschafft, seen: Stempel gezeigt } */
+const LS_DAYS = "cn-days-v1", IDLE = 30000;   // nach 30 s ohne Eingabe pausiert die Zeit
+const STAMPS = [[7, "棒", "bàng", "toll"], [30, "牛", "niú", "stark"], [100, "龙", "lóng", "Drache"]];
+let days = {}, lastAct = 0, lastTick = 0, ticks = 0, celePending = false;
+const dayKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const noon = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+const monday = d => { const x = new Date(d); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+const today = () => { const k = dayKey(new Date()); return days[k] || (days[k] = { s: 0, k: 0, ok: 0, seen: 0 }); };
+function mergeDays(o) {
+  let local = false, rem = false;
+  for (const k of new Set([...Object.keys(days), ...Object.keys(o || {})])) {
+    const a = days[k] || {}, b = (o || {})[k] || {}, m = {};
+    for (const f of ["s", "k", "ok", "seen"]) { m[f] = Math.max(a[f] || 0, b[f] || 0); if (m[f] > (a[f] || 0)) local = true; if (m[f] > (b[f] || 0)) rem = true; }
+    days[k] = m;
+  }
+  return { local, rem };
+}
+function loadDays() { try { mergeDays(JSON.parse(lsGet(LS_DAYS) || "{}")); } catch (e) {} }
+function saveDays() { loadDays(); lsSet(LS_DAYS, JSON.stringify(days)); }
+/* Serie: jeder geschaffte Tag zählt. Ein verpasster Tag pro Woche (Mo bis So) ist frei. */
+function streak() {
+  const done = Object.keys(days).filter(k => days[k].ok).sort(), r = { n: 0, best: 0, free: {} };
+  if (!done.length) return r;
+  const end = dayKey(new Date()); let used = "";
+  for (const d = noon(done[0]); dayKey(d) <= end; d.setDate(d.getDate() + 1)) {
+    const k = dayKey(d);
+    if (days[k] && days[k].ok) { r.n++; r.best = Math.max(r.best, r.n); }
+    else if (k !== end && r.n) { const w = dayKey(monday(d)); if (used !== w) { used = w; r.free[k] = 1; } else r.n = 0; }
+  }
+  return r;
+}
+const nDays = n => n + (n === 1 ? " Tag" : " Tage");
+function renderGoal() {
+  const t = today(), g = settings.goal, min = Math.floor(t.s / 60), n = streak().n, f = $("#flame");
+  f.innerHTML = IC.flame + nDays(n); f.classList.toggle("on", !!t.ok); f.setAttribute("aria-label", "Serie: " + nDays(n));
+  const pc = t.ok ? 100 : Math.min(100, t.s / (g * 60) * 100);
+  $("#goalFill").style.width = pc + "%"; $("#goalBar").setAttribute("aria-valuenow", Math.round(pc));
+  $("#goal").classList.toggle("done", !!t.ok);
+  $("#goalTxt").textContent = t.ok ? "Tagesziel geschafft · heute " + min + " Min." : "Heute " + min + " von " + g + " Min.";
+}
+function checkGoal() {
+  const t = today();
+  if (!t.ok && t.s >= settings.goal * 60) { t.ok = 1; celePending = true; saveDays(); scheduleSync(); }
+}
+function tick() {
+  const now = Date.now(), dt = Math.min(2, (now - lastTick) / 1000); lastTick = now;
+  if (document.visibilityState !== "visible" || now - lastAct > IDLE) return;
+  today().s += dt; checkGoal();
+  if (++ticks % 5 === 0) saveDays();
+  renderGoal();
+}
+["pointerdown", "keydown"].forEach(e => document.addEventListener(e, () => { lastAct = Date.now(); }, true));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { saveDays(); scheduleSync(); } else renderGoal(); });
+function weekHTML() {
+  const st = streak(), d = monday(new Date()), now = dayKey(new Date());
+  return '<div class="week">' + ["M","D","M","D","F","S","S"].map(l => {
+    const k = dayKey(d); d.setDate(d.getDate() + 1);
+    return `<span class="${days[k] && days[k].ok ? "d" : st.free[k] ? "f" : ""} ${k === now ? "t" : ""}">${l}</span>`;
+  }).join("") + "</div>";
+}
+/* Stempel erst zwischen zwei Karten oder nach der Quizrunde zeigen, nie mitten in einer Frage. */
+function maybeCele() {
+  if (!celePending || (tab === "quiz" && qs && !qs.done)) return;
+  celePending = false; const t = today(); t.seen = 1; saveDays(); scheduleSync();
+  const st = streak(), hit = STAMPS.find(x => x[0] === st.n), next = STAMPS.find(x => x[0] > st.n), c = $("#cele");
+  c.innerHTML = `<div class="cele-in"><div class="stamp">${hit ? hit[1] : "好"}</div>
+      <h2>${st.n === 1 ? "Erster Tag geschafft" : nDays(st.n) + " in Folge"}</h2>
+      <p>${hit ? `Neuer Stempel: ${hit[2]}, „${hit[3]}“<br>` : ""}Heute ${Math.floor(t.s / 60)} Minuten geübt${t.k ? `, ${t.k} ${t.k === 1 ? "Wort sitzt" : "Wörter sitzen"} neu` : ""}</p>
+      ${weekHTML()}${next ? `<p>Noch ${nDays(next[0] - st.n)} bis zum ${next[0]}-Tage-Stempel</p>` : ""}</div>
+    <div class="cele-btn"><button class="primary" id="cMore">Noch eine Runde</button><button class="secondary" id="cDone">Fertig für heute</button></div>`;
+  c.hidden = false; if (navigator.vibrate) { try { navigator.vibrate([20, 60, 30]); } catch (e) {} }
+  $("#cDone").onclick = () => { c.hidden = true; };
+  $("#cMore").onclick = () => { c.hidden = true; setTab("quiz"); startRound(); };
+  $("#cMore").focus({ preventScroll: true });
+}
+function openStreak() {
+  const st = streak(), used = Object.keys(st.free).some(k => k >= dayKey(monday(new Date())));
+  openSheet(`<div class="grab"></div><h2>${nDays(st.n)} in Folge</h2>${weekHTML()}
+    <div class="d" style="font-size:14px;color:var(--muted);line-height:1.5">Ein Tag zählt ab ${settings.goal} Minuten Üben. ${used ? "Dein freier Tag für diese Woche ist verbraucht." : "Ein verpasster Tag pro Woche ist frei."} Längste Serie: ${nDays(st.best)}.</div>
+    <div class="stamps">${STAMPS.map(x => `<div class="${st.best >= x[0] ? "" : "off"}"><div class="stamp">${x[1]}</div>${x[0]} Tage</div>`).join("")}</div>`);
+}
 
 /* ---------- Sync über das Claude-Konto (Handy und Mac) ---------- */
 let syncRef = null, syncBusy = false, syncDirty = false, syncTimer = null, syncState = "local";
@@ -321,16 +437,18 @@ async function pull() {
   let remote = {};
   if (snap.exists) { try { remote = JSON.parse(snap.data().p || "{}") || {}; } catch (e) { remote = {}; } }
   const r = merge(remote);
+  let rd = {}; if (snap.exists) { try { rd = JSON.parse(snap.data().d || "{}") || {}; } catch (e) {} }
+  const dd = mergeDays(rd); if (dd.local) { saveDays(); if (today().seen) celePending = false; renderGoal(); }
   syncState = "on";
   if (r.local) { lsSet(LS_PROG, JSON.stringify(prog)); renderMeter(); if (!qs || qs.done) renderView(); }
-  if (r.rem) pushNow();
+  if (r.rem || dd.rem) pushNow();
 }
 function scheduleSync() { if (!syncRef) return; clearTimeout(syncTimer); syncTimer = setTimeout(pushNow, 1200); }
 async function pushNow() {
   if (!syncRef) return;
   if (syncBusy) { syncDirty = true; return; }
   syncBusy = true;
-  try { await withTimeout(syncRef.set({ p: JSON.stringify(prog), u: Date.now() }), 15000); syncState = "on"; }
+  try { await withTimeout(syncRef.set({ p: JSON.stringify(prog), d: JSON.stringify(days), u: Date.now() }), 15000); syncState = "on"; }
   catch (e) { syncState = "error"; }
   syncBusy = false;
   if (syncDirty) { syncDirty = false; pushNow(); }
@@ -386,6 +504,8 @@ const canAudio = () => !!window.AUD || ("speechSynthesis" in window) && !!(zhVoi
 
 /* ---------- Icons ---------- */
 const IC = {
+  flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 3.2 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2 .9-3.300 2-4.500.4 1.500 1.200 2.200 2 2.500C10 9 10.500 5.500 12 3z"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.500 6 6 6-6"/></svg>',
   sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
   slow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2.5h4"/></svg>',
   prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>',
@@ -399,35 +519,34 @@ const STATE_LABEL = { known: "Sitzt", learning: "Im Lernen", new: "Neu" };
 /* ---------- Kopf ---------- */
 function counts(list) { const c = { known: 0, learning: 0, new: 0 }; list.forEach(d => c[state(d[0])]++); return c; }
 function renderMeter() {
+  if (!$("#mK")) return;
   const c = counts(DATA), n = DATA.length;
   $("#mK").style.width = (c.known / n * 100) + "%"; $("#mL").style.width = (c.learning / n * 100) + "%";
-  $("#nK").textContent = c.known; $("#nL").textContent = c.learning; $("#nN").textContent = c.new;
 }
 
 /* ---------- Navigation ---------- */
 const TABS = ["karten", "quiz", "woerter"];
 let tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "karten";
 let filter = "all", deck = [], idx = 0, flipped = false, qs = null, wFilter = "all";
-const FILTERS = [["all","Alle"],["core","Basis 100"],["travel","Reise"],["life","Gefühle"],["open","Offen"]];
+const FILTERS = [["all","Alle Wörter"],["core","Basis 100"],["travel","Reise"],["life","Gefühle"],["open","Sitzt noch nicht"]];
 function filtered() { return DATA.filter(d => inF(d, filter)); }
 function buildDeck() { deck = shuffle(filtered()); idx = Math.min(idx, Math.max(0, deck.length - 1)); flipped = false; }
 function setTab(t) {
   tab = t;
   if (location.hash.slice(1) !== t) { try { history.replaceState(null, "", "#" + t); } catch (e) { location.hash = t; } }
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  renderView();
+  renderView(); maybeCele();
 }
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => { if (b.dataset.tab === "karten" && tab !== "karten") { idx = 0; buildDeck(); } setTab(b.dataset.tab); });
 window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t) && t !== tab) setTab(t); });
 
-function chipsHTML(withShuffle) {
-  return '<div class="chips">' + FILTERS.map(([k, l]) => {
-    const n = DATA.filter(d => inF(d, k)).length;
-    return `<button class="chip ${filter === k ? "on" : ""}" data-f="${k}">${l}<span class="n">${n}</span></button>`;
-  }).join("") + (withShuffle ? `<button class="icon-btn" id="shuffle" aria-label="Mischen">${IC.shuffle}</button>` : "") + "</div>";
-}
-function bindChips(after) {
-  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = b.dataset.f; idx = 0; buildDeck(); after(); });
+const pickHTML = () => `<button class="pick" id="pick" aria-haspopup="dialog">${FILTERS.find(f => f[0] === filter)[1]}${IC.down}</button>`;
+function bindPick(after) {
+  $("#pick").onclick = () => {
+    openSheet(`<div class="grab"></div><h2>Was möchtest du üben?</h2><div class="menu">${FILTERS.map(([k, l]) => `<button class="${filter === k ? "on" : ""}" data-f="${k}">${l}<span class="n">${DATA.filter(d => inF(d, k)).length}</span></button>`).join("")}${tab === "karten" ? `<button class="shuf" id="shuffle">${IC.shuffle}Karten neu mischen</button>` : ""}</div>`);
+    document.querySelectorAll(".menu [data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; idx = 0; buildDeck(); closeSheet(); after(); });
+    const s = $("#shuffle"); if (s) s.onclick = () => { idx = 0; buildDeck(); closeSheet(); after(); };
+  };
 }
 function renderView() {
   if (tab === "karten") renderCards(); else if (tab === "quiz") renderQuiz(); else renderWords();
@@ -438,30 +557,24 @@ function renderView() {
 function renderCards(dir) {
   const m = $("#main");
   if (!deck.length) {
-    m.innerHTML = `<div class="view">${chipsHTML(true)}<div class="empty">Keine Wörter in diesem Filter.${filter === "open" ? "<br>Alles sitzt. Stark!" : ""}</div></div>`;
-    bindChips(renderCards); return;
+    m.innerHTML = `<div class="view">${pickHTML()}<div class="empty">Keine Wörter in diesem Filter.${filter === "open" ? "<br>Alles sitzt. Stark!" : ""}</div></div>`;
+    bindPick(renderCards); return;
   }
   const [h, p, en] = deck[idx], s = state(h), ps = prog[h] ? prog[h].s : 0, long = lc(h);
   m.innerHTML = `<div class="view">
-    ${chipsHTML(true)}
+    ${pickHTML()}
     <div class="stage"><div class="card ${flipped ? "flipped" : ""} ${dir ? (dir > 0 ? "inR" : "inL") : ""}" id="card" role="button" tabindex="0" aria-label="Karte umdrehen">
       <div class="card-inner">
         <div class="face front"><span class="pill ${s}">${STATE_LABEL[s]}</span>${dots(ps)}<div class="hanzi ${long}">${esc(h)}</div><div class="hint">Tippen zum Umdrehen · wischen zum Blättern</div></div>
         <div class="face back"><span class="pill ${s}">${STATE_LABEL[s]}</span>${dots(ps)}${window.exCard ? exCard(h, p, en, "hanzi " + long) : `<div class="hanzi">${esc(h)}</div><div class="pinyin">${esc(p)}</div><div class="mean">${esc(en)}</div>`}</div>
       </div></div></div>
     <div class="controls">
-      <button class="ctl" id="prev" aria-label="Vorherige Karte">${IC.prev}</button>
       <button class="ctl listen" id="spk">${IC.sound}Anhören</button>
-      <button class="ctl" id="slow" aria-label="Langsam anhören">${IC.slow}</button>
-      <button class="ctl" id="next" aria-label="Nächste Karte">${IC.next}</button>
+      <button class="ctl" id="slow" aria-label="Langsam anhören">Langsam</button>
     </div>
-    <div class="meta">${idx + 1} / ${deck.length} · ob ein Wort sitzt, entscheidet das Quiz</div>
     <div id="exBox" ${flipped ? "" : "hidden"}>${window.exHTML ? exHTML(h) : ""}</div>
   </div>`;
-  bindChips(renderCards);
-  $("#shuffle").onclick = () => { deck = shuffle(deck); idx = 0; flipped = false; renderCards(1); };
-  $("#prev").onclick = () => go(-1);
-  $("#next").onclick = () => go(1);
+  bindPick(() => renderCards());
   $("#spk").onclick = () => speak(h, false);
   $("#slow").onclick = () => speak(h, true);
   bindSwipe($("#card"));
@@ -470,7 +583,7 @@ function renderCards(dir) {
 }
 function bindEx(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say, false)); }
 function flip() { flipped = !flipped; const c = $("#card"); if (c) c.classList.toggle("flipped", flipped); const x = $("#exBox"); if (x) { x.hidden = !flipped; if (flipped) x.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
-function go(d) { if (!deck.length) return; if (d > 0 && idx === deck.length - 1) { const last = deck[idx]; deck = shuffle(deck); if (deck.length > 1 && deck[0] === last) deck.push(deck.shift()); idx = 0; } else idx = (idx + d + deck.length) % deck.length; flipped = false; renderCards(d); }
+function go(d) { if (!deck.length) return; if (d > 0 && idx === deck.length - 1) { const last = deck[idx]; deck = shuffle(deck); if (deck.length > 1 && deck[0] === last) deck.push(deck.shift()); idx = 0; } else idx = (idx + d + deck.length) % deck.length; flipped = false; renderCards(d); maybeCele(); }
 function bindSwipe(card) {
   let sx = null, sy = 0, dx = 0, moved = false;
   card.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; dx = 0; moved = false; card.style.transition = "none"; try { card.setPointerCapture(e.pointerId); } catch (_) {} });
@@ -541,8 +654,8 @@ function renderQuiz() {
   if (q.answered) {
     const ok = q.opts[q.pick] === q.word, s = prog[h].s;
     fb = ok
-      ? `<div class="fb ok"><div><div class="t">${s >= MASTER && q.newly ? "Sitzt jetzt. Neu im Wortschatz!" : "Richtig"}</div><div class="s"><span class="han">${esc(h)}</span> ${esc(p)} · ${esc(en)}</div></div>${dots(s)}</div>`
-      : `<div class="fb no"><div><div class="t">Leider falsch</div><div class="s"><span class="han">${esc(h)}</span> ${esc(p)} · ${esc(en)}</div></div>${dots(0)}</div>`;
+      ? `<div class="fb ok"><div><div class="t">${s >= MASTER && q.newly ? "Sitzt jetzt. Neu im Wortschatz!" : s >= MASTER ? "Richtig. Sitzt weiterhin." : `Richtig. Noch ${MASTER - s} Treffer, dann sitzt es.`}</div><div class="s"><span class="han">${esc(h)}</span> ${esc(p)} · ${esc(en)}</div></div>${dots(s)}</div>`
+      : `<div class="fb no"><div><div class="t">Leider falsch.${q.again ? " Kommt gleich noch einmal." : ""}</div><div class="s"><span class="han">${esc(h)}</span> ${esc(p)} · ${esc(en)}</div></div>${dots(0)}</div>`;
   }
   m.innerHTML = `<div class="view">
     <div class="q-head"><span>Frage ${qs.i + 1} von ${total}</span><span>${qs.right} richtig</span></div>
@@ -550,13 +663,13 @@ function renderQuiz() {
     <div class="prompt">${prompt}</div>
     <div class="opts ${grid ? "grid2" : ""}">${opts}</div>
     ${fb}
-    ${q.answered ? `<button class="primary" id="qNext">${qs.i + 1 >= total ? "Runde auswerten" : "Weiter"}</button>` : ""}
+    ${q.answered ? `<button class="primary" id="qNext">${qs.i + 1 >= total ? "Runde auswerten" : "Weiter"}</button><div style="height:1px;flex-shrink:0"></div>` : ""}
   </div>`;
   const sp = $("#qSpk"); if (sp) sp.onclick = () => speak(h, false);
   const pl = $("#qPlay"); if (pl) pl.onclick = () => speak(h, false);
   const sl = $("#qSlow"); if (sl) sl.onclick = () => speak(h, true);
   m.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.i));
-  const nx = $("#qNext"); if (nx) nx.onclick = nextQ;
+  const nx = $("#qNext"); if (nx) { nx.onclick = nextQ; m.scrollTo({ top: m.scrollHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
 }
 function answer(i) {
   const q = qs.q; if (q.answered) return;
@@ -567,10 +680,10 @@ function answer(i) {
   if (ok) { p.s += 1; p.c += 1; qs.right++; } else { p.s = 0; p.w += 1; }
   p.t = Date.now(); prog[h] = p; qs.total++;
   q.newly = ok && !before && p.s >= MASTER;
-  if (q.newly) qs.mastered.push(q.word);
+  if (q.newly) { qs.mastered.push(q.word); today().k++; saveDays(); }
   if (!ok) {
     if (!qs.missed.includes(q.word)) qs.missed.push(q.word);
-    if (!qs.requeued.has(h)) { qs.requeued.add(h); const pos = Math.min(qs.queue.length, qs.i + 3); qs.queue.splice(pos, 0, q.word); }
+    if (!qs.requeued.has(h)) { qs.requeued.add(h); q.again = true; const pos = Math.min(qs.queue.length, qs.i + 3); qs.queue.splice(pos, 0, q.word); }
   }
   save();
   if (navigator.vibrate) { try { navigator.vibrate(ok ? 12 : [20, 40, 20]); } catch (e) {} }
@@ -587,15 +700,15 @@ function nextQ() {
 function renderQuizStart() {
   const m = $("#main"), ws = filtered(), c = counts(ws);
   m.innerHTML = `<div class="view">
-    ${chipsHTML(false)}
+    ${pickHTML()}
     <div class="panel">
       <h2>Quiz-Runde</h2>
-      <p>${ROUND} Fragen, zuerst Wörter im Lernen und neue Wörter, dazu ab und zu eine Wiederholung. Ein Wort sitzt nach <b>${MASTER} richtigen Antworten in Folge</b>. Ein Fehler setzt es zurück, und du bekommst es in der Runde gleich noch einmal.</p>
+      <p>${ROUND} Fragen. Ein Wort sitzt nach ${MASTER} richtigen Antworten in Folge.</p>
       <div class="mix"><div><b>${c.learning}</b><span>im Lernen</span></div><div><b>${c.new}</b><span>neu</span></div><div><b>${c.known}</b><span>sitzen</span></div></div>
     </div>
     <button class="primary" id="qStart">Runde starten</button>
   </div>`;
-  bindChips(renderQuizStart);
+  bindPick(renderQuizStart);
   $("#qStart").onclick = startRound;
 }
 function renderQuizEnd() {
@@ -613,6 +726,7 @@ function renderQuizEnd() {
   </div>`;
   $("#qAgain").onclick = startRound;
   $("#qWords").onclick = () => setTab("woerter");
+  maybeCele();
 }
 
 /* ---------- Wörter ---------- */
@@ -628,9 +742,12 @@ function renderWords() {
   };
   const body = group("core", "Basis 100") + group("travel", "Reise · Chongqing & Yunnan") + group("life", "Gefühle & Ausdrücke");
   m.innerHTML = `<div class="view">
+    <div class="q-head"><span>${c.known} von ${DATA.length} Wörtern sitzen</span><span>${c.learning} im Lernen</span></div>
+    <div class="meter-bar" style="flex-shrink:0;margin-top:-6px" role="img" aria-label="${c.known} sitzen, ${c.learning} im Lernen, ${c.new} neu"><span class="m-known" id="mK"></span><span class="m-learn" id="mL"></span></div>
     <div class="seg">${segs.map(([k, l, n]) => `<button class="${wFilter === k ? "on" : ""}" data-w="${k}">${l} ${n}</button>`).join("")}</div>
     ${body || `<div class="empty">${wFilter === "known" ? "Noch kein Wort sitzt. Im Quiz wandern Wörter nach " + MASTER + " Treffern in Folge hierher." : "Hier ist gerade nichts."}</div>`}
   </div>`;
+  renderMeter();
   m.querySelectorAll(".seg button").forEach(b => b.onclick = () => { wFilter = b.dataset.w; renderWords(); });
   m.querySelectorAll(".tile").forEach(b => b.onclick = () => openWord(b.dataset.h));
 }
@@ -671,13 +788,19 @@ function openSettings() {
     : "Fortschritt liegt nur auf diesem Gerät.";
   openSheet(`<div class="grab"></div><h2>Einstellungen</h2>
     <div>
+      <div class="set-row"><div><div>Tagesziel</div><div class="d">So lange übst du, damit der Tag für deine Serie zählt.</div></div><div class="mini-seg">${[5, 10].map(g => `<button data-g="${g}" class="${settings.goal === g ? "on" : ""}" aria-pressed="${settings.goal === g}">${g} Min.</button>`).join("")}</div></div>
       <div class="set-row"><div><div>Automatisch vorlesen</div><div class="d">Spricht jedes Wort beim Blättern der Karten.</div></div><button class="switch ${settings.auto ? "on" : ""}" id="sAuto" role="switch" aria-checked="${settings.auto}" aria-label="Automatisch vorlesen"></button></div>
       <div class="set-row"><div><div>Ton testen</div><div class="d">${esc(voice)}</div></div><button class="small-btn" id="sTest">你好</button></div>
       <div class="set-row"><div><div>Wann sitzt ein Wort?</div><div class="d">Nach ${MASTER} richtigen Quiz-Antworten in Folge. Ein Fehler setzt den Zähler auf null.</div></div></div>
       <div class="set-row"><div><div>Speicher</div><div class="d">${sync}</div></div></div>
-      <div class="set-row"><div><div>Fortschritt zurücksetzen</div><div class="d">Alle Wörter wieder auf „Neu“.</div></div><button class="small-btn danger" id="sReset">Zurücksetzen</button></div>
+      <div class="set-row"><div><div>Fortschritt zurücksetzen</div><div class="d">Alle Wörter wieder auf „Neu“. Deine Serie bleibt.</div></div><button class="small-btn danger" id="sReset">Zurücksetzen</button></div>
     </div>`);
   $("#sAuto").onclick = e => { settings.auto = !settings.auto; lsSet(LS_SET, JSON.stringify(settings)); e.currentTarget.classList.toggle("on", settings.auto); e.currentTarget.setAttribute("aria-checked", settings.auto); };
+  document.querySelectorAll(".mini-seg button").forEach(b => b.onclick = () => {
+    settings.goal = +b.dataset.g; lsSet(LS_SET, JSON.stringify(settings));
+    document.querySelectorAll(".mini-seg button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+    checkGoal(); renderGoal();
+  });
   $("#sTest").onclick = () => { zhVoice = pickVoice(); speak("你好", false); };
   $("#sReset").onclick = e => {
     const b = e.currentTarget;
@@ -687,9 +810,11 @@ function openSettings() {
   };
 }
 $("#openSettings").onclick = openSettings;
+$("#flame").onclick = openStreak;
 
 /* ---------- Tastatur (Mac) ---------- */
 document.addEventListener("keydown", e => {
+  if (!$("#cele").hidden) { if (e.key === "Escape") $("#cele").hidden = true; return; }
   if (!$("#sheet").hidden) { if (e.key === "Escape") closeSheet(); return; }
   if (tab === "karten") {
     if (e.code === "Space") { e.preventDefault(); flip(); }
@@ -702,10 +827,12 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- Start ---------- */
-loadLocal(); loadAud();
+loadLocal(); loadDays(); loadAud();
+if (today().ok && !today().seen) celePending = true;
 buildDeck();
-renderMeter();
+renderGoal();
 setTab(tab);
+lastTick = Date.now(); setInterval(tick, 1000);
 initSync();
 </script>
 
